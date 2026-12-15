@@ -177,5 +177,11 @@ msgstr "缓存的 DEB 缺失或损坏，请去掉 --offline 运行 download。"
 msgid "Downloading %s"
 msgstr "正在下载 %s"
 
+msgid "Resuming at %.1f MiB"
+msgstr "从 %.1f MiB 处继续下载"
+
+msgid "Unexpected HTTP response: {status} ({range})"
+msgstr "服务器响应异常：HTTP {status}（{range}）"
+
 msgid "DEB size or SHA256 mismatch. File discarded; retry download."
 msgstr "DEB 大小或 SHA256 不匹配，已丢弃文件，请重新下载。"

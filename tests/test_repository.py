@@ -1,4 +1,6 @@
 import hashlib
+import http.client
+import socket
 import tempfile
 import unittest
 from pathlib import Path
@@ -23,6 +25,39 @@ Description: music
 
 
 class RepositoryTest(unittest.TestCase):
+    def test_resume_only_appends_matching_ranges(self) -> None:
+        for status, body, expected in (
+            ("206 Partial Content\r\nContent-Range: bytes 2-3/4", b"mo", PAYLOAD),
+            ("200 OK", PAYLOAD, PAYLOAD),
+            ("206 Partial Content\r\nContent-Range: bytes 1-2/4", b"em", b"de"),
+        ):
+            reader, writer = socket.socketpair()
+            with (
+                self.subTest(status=status),
+                reader,
+                writer,
+                tempfile.TemporaryDirectory() as tmp,
+            ):
+                target = Path(tmp) / "pkg.part"
+                target.write_bytes(b"de")
+                writer.sendall(f"HTTP/1.1 {status}\r\n\r\n".encode() + body)
+                writer.shutdown(socket.SHUT_WR)
+                response = http.client.HTTPResponse(reader)
+                response.begin()
+                with (
+                    response,
+                    patch.object(http.client.HTTPSConnection, "request"),
+                    patch.object(
+                        http.client.HTTPSConnection, "getresponse", return_value=response
+                    ),
+                ):
+                    if expected == PAYLOAD:
+                        repository.transfer("test", target, 4)
+                    else:
+                        with self.assertRaises(Failure):
+                            repository.transfer("test", target, 4)
+                self.assertEqual(target.read_bytes(), expected)
+
     def test_transient_timeout_retries_and_recovers(self) -> None:
         with (
             patch.object(repository, "transfer", side_effect=[TimeoutError(), None]),

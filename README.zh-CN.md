@@ -39,6 +39,8 @@ python3 build.py install --lang zh_CN
 
 可以先运行 `python3 build.py download`，再用 `python3 build.py --offline --lang zh_CN` 离线构建。离线模式仍验证已缓存的仓库签名和 DEB 摘要，跳过 DNF 模拟安装，不支持 `install`。
 
+遇到临时网络故障会自动重试。下载中断后，重新运行原命令即可从 `cache/<sha256>.part` 续传。完整文件通过大小和 SHA256 校验后才会用于构建。
+
 ## 构建结果与排错
 
 - `dist/<版本>/` 包含 RPM、SRPM、生成的 SPEC、`manifest.json` 和 `SHA256SUMS`。重复构建同版本会替换对应产物。RPM 为本地构建，未签名。

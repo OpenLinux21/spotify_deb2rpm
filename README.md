@@ -37,6 +37,8 @@ Use `python3 build.py [command] [options]`. English is the default; `--lang zh_C
 | `install` | Verify and install the most recent build. |
 | `clean` | Delete `build/` including its logs. Keep `cache/` and `dist/`. |
 
+Downloads retry transient network failures and resume from `cache/<sha256>.part` on the next run. Only a complete, verified DEB enters the package cache.
+
 `python3 build.py --offline` revalidates the cached signed index and DEB and skips DNF simulation. Populate the cache first with `python3 build.py download`. Offline installation is not supported.
 
 ## Output and trust

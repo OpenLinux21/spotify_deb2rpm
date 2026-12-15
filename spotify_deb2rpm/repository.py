@@ -86,8 +86,8 @@ def verify_index(release: str, index: Path) -> Package:
     return parse_index(index.read_text(encoding="utf-8"))
 
 
-def progress(count: int, total: int, elapsed: float) -> None:
-    speed = count / max(elapsed, 0.001)
+def progress(count: int, total: int, elapsed: float, offset: int) -> None:
+    speed = (count - offset) / max(elapsed, 0.001)
     remaining = (total - count) / speed
     print(
         f"\r  {count / total:6.1%}  {count / 2**20:.1f}/{total / 2**20:.1f} MiB"
@@ -123,21 +123,41 @@ def fetch(remote: str, target: Path, size: int = 0) -> None:
             ) from exc
 
 
+def response_offset(response: http.client.HTTPResponse, offset: int, size: int) -> int:
+    if response.status == 200:
+        return 0
+    if response.status in (408, 429, 500, 502, 503, 504):
+        raise ConnectionError(f"HTTP {response.status} {response.reason}")
+    expected = f"bytes {offset}-{size - 1}/{size}"
+    if response.status == 206 and offset and response.getheader("Content-Range") == expected:
+        return offset
+    raise Failure(
+        _("Unexpected HTTP response: {status} ({range})").format(
+            status=response.status, range=response.getheader("Content-Range", "-")
+        )
+    )
+
+
 def transfer(remote: str, target: Path, size: int) -> None:
     LOG.debug("https://%s/%s", HOST, remote)
-    conn = http.client.HTTPSConnection(HOST, timeout=20)
+    conn = http.client.HTTPSConnection(HOST, timeout=120 if size else 30)
     display = bool(size and sys.stderr.isatty())
     try:
-        conn.request("GET", "/" + remote)
+        position = target.stat().st_size if size and target.is_file() else 0
+        offset = position if position < size else 0
+        headers = {"Range": f"bytes={offset}-"} if offset else {}
+        if offset:
+            LOG.info(_("Resuming at %.1f MiB"), offset / 2**20)
+        conn.request("GET", "/" + remote, headers=headers)
         response = conn.getresponse()
-        if response.status in (408, 429, 500, 502, 503, 504):
-            raise ConnectionError(f"HTTP {response.status} {response.reason}")
-        if response.status != 200:
-            raise Failure(f"HTTP {response.status} {response.reason}: {remote}")
-        count = 0
+        if offset and response.status == 416:
+            target.unlink()
+            raise ConnectionError("HTTP 416")
+        offset = response_offset(response, offset, size)
+        count = offset
         start = time.monotonic()
-        with target.open("wb") as stream:
-            while chunk := response.read(512 * 1024):
+        with target.open("ab" if offset else "wb") as stream:
+            while chunk := response.read(64 * 1024):
                 count += len(chunk)
                 if count > (size or 8 * 1024**2):
                     raise Failure(
@@ -145,7 +165,7 @@ def transfer(remote: str, target: Path, size: int) -> None:
                     )
                 stream.write(chunk)
                 if display:
-                    progress(count, size, time.monotonic() - start)
+                    progress(count, size, time.monotonic() - start, offset)
         if size and count < size:
             raise http.client.IncompleteRead(b"", size - count)
     finally:
@@ -198,9 +218,10 @@ def download(pkg: Package, *, offline: bool) -> None:
     if offline:
         raise Failure(_("Cached DEB missing or corrupt. Run download without --offline."))
     LOG.info(_("Downloading %s"), pkg.filename)
-    with TemporaryDirectory(dir=CACHE) as tmp:
-        path = Path(tmp) / pkg.filename
+    path = CACHE / f"{pkg.sha256}.part"
+    if not valid(path, pkg):
         fetch(pkg.remote, path, pkg.size)
-        if not valid(path, pkg):
-            raise Failure(_("DEB size or SHA256 mismatch. File discarded; retry download."))
-        path.replace(pkg.local)
+    if not valid(path, pkg):
+        path.unlink(missing_ok=True)
+        raise Failure(_("DEB size or SHA256 mismatch. File discarded; retry download."))
+    path.replace(pkg.local)
