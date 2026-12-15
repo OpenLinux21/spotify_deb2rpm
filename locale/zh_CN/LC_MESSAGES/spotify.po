@@ -1,0 +1,181 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: spotify_deb2rpm 1\n"
+"Language: zh_CN\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Only Fedora 45 x86_64 is supported."
+msgstr "目前仅支持 Fedora 45 x86_64。"
+
+msgid "Missing tools: {tools}. See README for the dnf command."
+msgstr "缺少工具：{tools}。请参考 README 中的 dnf 安装命令。"
+
+msgid "Install redhat-rpm-config for Fedora 45."
+msgstr "请安装 Fedora 45 的 redhat-rpm-config。"
+
+msgid "Fedora 45 x86_64: required tools available."
+msgstr "Fedora 45 x86_64：所需工具已就绪。"
+
+msgid "DEB control data differs from the signed index."
+msgstr "DEB 控制信息与签名索引不一致。"
+
+msgid "Upstream dependencies changed. Review the SPEC before building."
+msgstr "上游依赖已变更，请检查 SPEC 后再构建。"
+
+msgid "Inspecting Debian metadata and ELF libraries..."
+msgstr "正在分析 Debian 元数据和 ELF 动态库……"
+
+msgid "Upstream library layout changed. Review the SPEC."
+msgstr "上游动态库布局已变更，请检查 SPEC。"
+
+msgid "Private libraries: %s"
+msgstr "私有库：%s"
+
+msgid "External ELF dependencies: %d (use --verbose for details)"
+msgstr "外部 ELF 依赖：%d 项（使用 --verbose 查看详情）"
+
+msgid "Recommended codecs: %s"
+msgstr "推荐的编解码库：%s"
+
+msgid "Expected one {arch} RPM in {folder}. Run build first."
+msgstr "{folder} 中应当只有一个 {arch} RPM，请先运行 build。"
+
+msgid "DNF could not resolve the transaction:\n{output}"
+msgstr "DNF 无法解析安装事务：\n{output}"
+
+msgid "DNF dependency check passed. No changes were made."
+msgstr "DNF 依赖检查通过，未修改系统。"
+
+msgid "RPM checksum mismatch. Rebuild before installing."
+msgstr "RPM 校验和不匹配，请重新构建后再安装。"
+
+msgid "Unexpected RPM file list or private library dependencies."
+msgstr "RPM 文件清单或私有库依赖异常。"
+
+msgid "RPM digests, files and library metadata verified."
+msgstr "RPM 摘要、文件及动态库元数据校验通过。"
+
+msgid "At least 2 GiB of free disk space is required."
+msgstr "至少需要 2 GiB 可用磁盘空间。"
+
+msgid "Building RPM and SRPM. Log: %s"
+msgstr "正在构建 RPM 和 SRPM，日志：%s"
+
+msgid "Build a Fedora 45 RPM from Spotify's signed Debian repository."
+msgstr "从 Spotify 官方签名 Debian 仓库构建 Fedora 45 RPM。"
+
+msgid ""
+"check     Check host tools\n"
+"update    Show the latest signed version\n"
+"download  Fetch and verify the DEB\n"
+"inspect   Check Debian and ELF dependencies\n"
+"build     Download, inspect, build and verify (default)\n"
+"verify    Check the last build and simulate installation\n"
+"install   Verify and install the last build with sudo dnf\n"
+"clean     Remove temporary build files and logs only"
+msgstr ""
+"check     检查系统及构建工具\n"
+"update    查询官方签名索引中的最新版本\n"
+"download  下载并校验 DEB\n"
+"inspect   检查 Debian 和 ELF 依赖\n"
+"build     下载、分析、构建并验证（默认）\n"
+"verify    验证最近构建的包并模拟安装\n"
+"install   验证最近构建的包并使用 sudo dnf 安装\n"
+"clean     只清理临时构建文件及日志"
+
+msgid "Show this help and exit."
+msgstr "显示帮助并退出。"
+
+msgid "Options"
+msgstr "选项"
+
+msgid "Usage: python3 build.py [COMMAND] [OPTIONS]"
+msgstr "用法：python3 build.py [命令] [选项]"
+
+msgid "Run python3 build.py --help for usage."
+msgstr "运行 python3 build.py --lang zh_CN --help 查看用法。"
+
+msgid "Unknown command: {command}"
+msgstr "未知命令：{command}"
+
+msgid "Output language (default: en)."
+msgstr "界面语言（默认：en）。"
+
+msgid "Use signed cache only; skip DNF simulation."
+msgstr "只使用签名缓存，跳过 DNF 模拟安装。"
+
+msgid "Show tool commands."
+msgstr "显示详细命令。"
+
+msgid "Installation requires DNF. Remove --offline."
+msgstr "安装需要使用 DNF，请移除 --offline。"
+
+msgid "No previous build found. Run python3 build.py first."
+msgstr "未发现构建产物，请先运行 python3 build.py。"
+
+msgid "Build directory cleared. Cache and RPMs retained."
+msgstr "已清理构建目录，保留缓存和 RPM。"
+
+msgid "Verifying signed Spotify metadata..."
+msgstr "正在验证 Spotify 仓库签名及元数据……"
+
+msgid "Ready: %s"
+msgstr "构建完成：%s"
+
+msgid "Another build is running in this directory."
+msgstr "此目录中已有构建任务正在运行。"
+
+msgid "\nCancelled."
+msgstr "\n已取消。"
+
+msgid "Error: {error}"
+msgstr "错误：{error}"
+
+msgid "{tool} failed (exit {code}):\n{detail}"
+msgstr "{tool} 执行失败（退出码 {code}）：\n{detail}"
+
+msgid "Malformed Debian metadata."
+msgstr "Debian 元数据格式异常。"
+
+msgid "Expected one stable spotify-client package for amd64."
+msgstr "索引中应当只有一个 amd64 稳定版 spotify-client。"
+
+msgid "Incomplete package metadata: {error}"
+msgstr "软件包元数据不完整：{error}"
+
+msgid "Unexpected package version, path, size or digest."
+msgstr "软件包版本、路径、大小或摘要异常。"
+
+msgid "Packages does not match the signed index. Retry the update."
+msgstr "Packages 与签名索引不一致，请重试更新。"
+
+msgid "Download exceeds the expected size: {file}"
+msgstr "下载内容超过预期大小：{file}"
+
+msgid "Download failed; check connectivity and disk space: {error}"
+msgstr "下载失败，请检查网络和磁盘空间：{error}"
+
+msgid "Check your connection to {host}: {error}"
+msgstr "请检查到 {host} 的网络连接：{error}"
+
+msgid "Retrying %s (%d/3): %s"
+msgstr "正在重试下载 %s（第 %d/3 次）：%s"
+
+msgid "No signed cache. Run download without --offline first."
+msgstr "缺少签名索引缓存，请先去掉 --offline 运行 download。"
+
+msgid "Unexpected Spotify signing key. Check the upstream fingerprint."
+msgstr "Spotify 签名密钥异常，请核实官方密钥指纹。"
+
+msgid "Verified cache: %s"
+msgstr "缓存校验通过：%s"
+
+msgid "Cached DEB missing or corrupt. Run download without --offline."
+msgstr "缓存的 DEB 缺失或损坏，请去掉 --offline 运行 download。"
+
+msgid "Downloading %s"
+msgstr "正在下载 %s"
+
+msgid "DEB size or SHA256 mismatch. File discarded; retry download."
+msgstr "DEB 大小或 SHA256 不匹配，已丢弃文件，请重新下载。"

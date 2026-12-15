@@ -1,0 +1,18 @@
+[tool.ruff]
+target-version = "py312"
+line-length = 96
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "C90", "ANN", "RUF", "SIM"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 8
+
+[tool.basedpyright]
+include = ["build.py", "spotify_deb2rpm", "tests"]
+typeCheckingMode = "strict"
+pythonVersion = "3.12"
+pythonPlatform = "Linux"
+reportAny = "error"
+reportExplicitAny = "error"
+reportMissingParameterType = "error"
